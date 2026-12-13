@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Fithri & Nawang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d6b56d;--gold2:#f3dfaa;--ink:#080808}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050505;color:#fff;font-family:Montserrat,Arial,sans-serif;overflow-x:hidden}
+#bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;opacity:1;filter:brightness(.9) saturate(.9)}
+/* Lapisan gelap dibuat tipis agar video tetap terlihat jelas */
+.video-tint{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.36) 55%,rgba(0,0,0,.48));pointer-events:none}
+.video-glow{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 25%,rgba(0,0,0,.22) 100%);pointer-events:none}
+.opening{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:#050505;backdrop-filter:none;transition:opacity .8s,visibility .8s}
+.opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.open-card{width:min(520px,100%);padding:42px 24px;border:1px solid rgba(214,181,109,.75);background:rgba(0,0,0,.28);box-shadow:0 15px 60px #0008}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-size:10px}
+h1,h2,h3,.names{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.open-card h1{font-size:clamp(40px,9vw,68px);line-height:.95;margin:18px 0;color:var(--gold2)}
+.open-card p{font-size:12px;letter-spacing:.12em;line-height:1.9;color:#eee}
+button,.btn{border:1px solid var(--gold);color:var(--gold2);background:rgba(0,0,0,.38);padding:13px 24px;letter-spacing:.16em;text-transform:uppercase;font-size:10px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:var(--gold);color:#111}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:clamp(12px,3vw,32px);padding:15px 8px;background:rgba(0,0,0,.38);border-bottom:1px solid #d6b56d55;backdrop-filter:blur(8px);flex-wrap:wrap}
+nav a{color:#f3dfaa;text-decoration:none;font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+section{padding:76px 20px;max-width:1000px;margin:auto;text-align:center;scroll-margin-top:50px}
+.glass{background:rgba(0,0,0,.30);border:1px solid rgba(214,181,109,.35);backdrop-filter:blur(3px);padding:clamp(22px,5vw,48px);box-shadow:0 15px 55px #0004}
+.kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+h2{font-size:clamp(34px,7vw,54px);color:var(--gold2);margin:12px 0 22px}
+p{font-size:13px;line-height:2;color:#f0ece5}
+.names{font-size:clamp(48px,10vw,82px);line-height:.95;color:var(--gold2);margin:18px 0}
+.amp{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:38px}
+.hero{min-height:90vh;display:grid;place-items:center;padding-top:50px}
+.hero .glass{width:min(760px,100%);background:rgba(0,0,0,.20)}
+.hero p{max-width:560px;margin:14px auto}
+.rule{height:1px;width:90px;background:var(--gold);margin:22px auto}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.countdown div{min-width:72px;padding:14px 10px;border:1px solid #d6b56d88;background:rgba(0,0,0,.28)}
+.countdown strong{display:block;font:32px 'Cormorant Garamond',serif;color:var(--gold2)}
+.countdown span{font-size:9px;letter-spacing:.15em;color:#eee}
+.people,.events,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.person,.event{padding:22px;border:1px solid #d6b56d66;background:rgba(0,0,0,.27)}
+.person img,.gallery img{width:100%;height:270px;object-fit:cover;filter:brightness(.9)}
+.person h3,.event h3{font-size:30px;color:var(--gold2);margin:12px 0}
+.gallery img{height:230px;border:1px solid #d6b56d66}
+.timeline{max-width:650px;margin:auto;text-align:left;border-left:1px solid var(--gold);padding-left:25px}
+.timeline article{padding:0 0 22px;position:relative}
+.timeline article:before{content:'';position:absolute;left:-31px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.map{width:100%;height:300px;border:1px solid #d6b56d88;filter:grayscale(.7) sepia(.2)}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;background:rgba(0,0,0,.5);border:1px solid #d6b56d88;color:#fff;font:12px Montserrat}
+textarea{min-height:95px;resize:vertical}
+form{max-width:520px;margin:auto;text-align:left}
+footer{padding:45px 20px;text-align:center;background:rgba(0,0,0,.38);border-top:1px solid #d6b56d55}
+.music{position:fixed;right:16px;bottom:16px;z-index:12;border-radius:50%;width:48px;height:48px;padding:0;letter-spacing:0;font-size:17px}
+@media(max-width:600px){nav{gap:10px}nav a{font-size:8px}.hero{min-height:82vh}section{padding:55px 15px}.glass{backdrop-filter:blur(2px)}}
+</style>
+</head>
+<body>
+<video id="bg-video" autoplay muted loop playsinline preload="auto">
+  <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+</video>
+<div class="video-tint"></div><div class="video-glow"></div>
+
+<div class="opening" id="opening">
+  <div class="open-card">
+    <div class="eyebrow">The Wedding Celebration</div>
+    <h1>Fithri <span style="color:var(--gold)">&</span> Nawang</h1>
+    <p>Jumat, 12 November 2027<br>Dukun · Gresik · Jawa Timur</p>
+    <button onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<nav>
+  <a href="#home">Home</a><a href="#couple">Mempelai</a><a href="#story">Kisah</a><a href="#event">Acara</a><a href="#gallery">Galeri</a><a href="#rsvp">RSVP</a>
+</nav>
+
+<section class="hero" id="home">
+ <div class="glass">
+  <div class="kicker">You are invited to celebrate</div>
+  <div class="names">Fithri <span class="amp">&</span><br>Nawang</div>
+  <div class="rule"></div>
+  <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.</p>
+  <h2 style="margin-bottom:4px">12 · 11 · 2027</h2><div class="kicker">Jumat · Dukun, Gresik</div>
+  <div class="countdown" id="countdown"><div><strong>--</strong><span>HARI</span></div><div><strong>--</strong><span>JAM</span></div><div><strong>--</strong><span>MENIT</span></div><div><strong>--</strong><span>DETIK</span></div></div>
+ </div>
+</section>
+
+<section id="couple"><div class="glass">
+ <div class="kicker">The Bride & Groom</div><h2>Mempelai</h2>
+ <p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri...”<br><b style="color:var(--gold2)">QS. Ar-Rum: 21</b></p>
+ <div class="people">
+  <div class="person"><img src="img/mempelai-2.jpeg" alt="Foto contoh mempelai wanita"><h3>Nisa' Aqidatul Fithri</h3><p>Putri dari<br>Bapak Kasman & Ibu Alyatin</p></div>
+  <div class="person"><img src="img/mempelai-1.jpeg" alt="Foto contoh mempelai pria"><h3>Nawang Aditiya</h3><p>Putra dari<br>Bapak Dirman & Ibu Sriwati</p></div>
+ </div>
+ <p class="kicker">Together with our families</p>
+</div></section>
+
+<section id="story"><div class="glass"><div class="kicker">Our Journey</div><h2>Kisah Kami</h2>
+ <div class="timeline">
+  <article><h3 style="color:var(--gold2);font:26px 'Cormorant Garamond'">Pertama Bertemu</h3><p>Di bangku perkuliahan</p></article>
+  <article><h3 style="color:var(--gold2);font:26px 'Cormorant Garamond'">Menjalin Komitmen</h3><p>Menjalin komitmen sejak tahun 2022 akhir</p></article>
+  <article><h3 style="color:var(--gold2);font:26px 'Cormorant Garamond'">Hari Bahagia</h3><p>Dengan izin Allah, kami melangkah menuju hari pernikahan.</p></article>
+ </div>
+</div></section>
+
+<section id="event"><div class="glass"><div class="kicker">Save The Date</div><h2>Detail Acara</h2>
+ <div class="events">
+  <div class="event"><div class="kicker">Akad Nikah</div><h3>Akad</h3><p>Jumat, 12 November 2027<br>Waktu: 08.30<br>Lokasi: Dukun, Gresik</p></div>
+  <div class="event"><div class="kicker">Wedding Reception</div><h3>Resepsi</h3><p>Jumat, 12 November 2027<br>Waktu: 08.30 - 19.30<br>Lokasi: Dukun, Gresik</p></div>
+ </div>
+ <p><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dukun%2C+Gresik%2C+Jawa+Timur">Lihat Lokasi</a></p>
+ <iframe class="map" loading="lazy" src="https://maps.google.com/maps?q=Dukun%20Gresik%20Jawa%20Timur&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe>
+</div></section>
+
+<section id="gallery"><div class="glass"><div class="kicker">Captured Moments</div><h2>Galeri</h2><p>foto prewed</p>
+ <div class="gallery">
+  <img src="img/preweding-1.jpeg" alt="Foto pernikahan contoh">
+  <img src="img/preweding-2.jpeg" alt="Foto pernikahan contoh">
+  <img src="" alt="Foto pernikahan contoh">
+  <img src="" alt="Foto pernikahan contoh">
+ </div>
+</div></section>
+
+<section id="gift"><div class="glass"><div class="kicker">Wedding Gift</div><h2>Tanda Kasih</h2><p>Doa restu Anda merupakan hadiah terindah bagi kami. Namun apabila ingin berbagi tanda kasih:</p>
+ <p><b style="color:var(--gold2)">Transfer Bank</b><br>[Nama Bank] · [Nomor Rekening]<br>a.n. [Nama Penerima]</p><p><b style="color:var(--gold2)">Kirim Hadiah</b><br>[Alamat penerima]</p>
+</div></section>
+
+<section id="rsvp"><div class="glass"><div class="kicker">Kindly Respond</div><h2>Konfirmasi Kehadiran</h2>
+ <form id="rsvpForm">
+  <input id="guestName" placeholder="Nama lengkap" required>
+  <select id="attendance" required><option value="">Konfirmasi kehadiran</option><option>Hadir</option><option>Maaf, belum bisa hadir</option></select>
+  <input id="guestCount" type="number" min="1" max="10" value="1" placeholder="Jumlah tamu">
+  <textarea id="message" placeholder="Ucapan dan doa"></textarea>
+  <button type="submit">Kirim RSVP via WhatsApp</button>
+ </form>
+</div></section>
+<footer><div class="kicker">With Love</div><h2 style="margin:10px 0">Fithri & Nawang</h2><p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir.</p><div class="kicker">12 November 2027 · Gresik</div></footer>
+<button class="music" id="musicBtn" aria-label="Musik" onclick="toggleMusic()">♫</button>
+
+<script>
+const video=document.getElementById('bg-video');
+function openInvitation(){document.getElementById('opening').classList.add('hidden');video.play().catch(()=>{});startMusic();}
+const target=new Date('2027-11-12T08:00:00+07:00').getTime();
+function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.getElementById('countdown').innerHTML=vals.map((v,i)=>`<div><strong>${String(v).padStart(2,'0')}</strong><span>${['HARI','JAM','MENIT','DETIK'][i]}</span></div>`).join('');}
+tick();setInterval(tick,1000);
+let audioCtx=null,oscillators=[],musicOn=false;
+function startMusic(){if(musicOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();[261.63,329.63,392,329.63].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.018;o.connect(g);g.connect(audioCtx.destination);o.start();oscillators.push({o,g});});musicOn=true;document.getElementById('musicBtn').textContent='♫';}catch(e){}}
+function toggleMusic(){if(!audioCtx){startMusic();return;}if(musicOn){oscillators.forEach(x=>x.g.gain.setTargetAtTime(0,audioCtx.currentTime,.1));musicOn=false;document.getElementById('musicBtn').textContent='♪';}else{oscillators.forEach(x=>x.g.gain.setTargetAtTime(.018,audioCtx.currentTime,.1));musicOn=true;document.getElementById('musicBtn').textContent='♫';}}
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();let n=document.getElementById('guestName').value,a=document.getElementById('attendance').value,c=document.getElementById('guestCount').value,m=document.getElementById('message').value;let t=`Assalamu'alaikum, saya ${n}. Konfirmasi: ${a}. Jumlah tamu: ${c}. Ucapan: ${m}`;window.open('https://wa.me/6281803318800?text='+encodeURIComponent(t),'_blank');});
+</script>
+</body></html>
