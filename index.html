@@ -143,13 +143,51 @@ footer{padding:45px 20px;text-align:center;background:rgba(0,0,0,.38);border-top
 
 <script>
 const video=document.getElementById('bg-video');
-function openInvitation(){document.getElementById('opening').classList.add('hidden');video.play().catch(()=>{});startMusic();}
+function openInvitation(){document.getElementById('opening').classList.add('hidden');video.play().catch(error=>console.error('Video gagal diputar:',error));startMusic().catch(error=>console.error('Musik gagal diputar:',error));}
 const target=new Date('2027-11-12T08:00:00+07:00').getTime();
 function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.getElementById('countdown').innerHTML=vals.map((v,i)=>`<div><strong>${String(v).padStart(2,'0')}</strong><span>${['HARI','JAM','MENIT','DETIK'][i]}</span></div>`).join('');}
 tick();setInterval(tick,1000);
-let audioCtx=null,oscillators=[],musicOn=false;
-function startMusic(){if(musicOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();[261.63,329.63,392,329.63].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.018;o.connect(g);g.connect(audioCtx.destination);o.start();oscillators.push({o,g});});musicOn=true;document.getElementById('musicBtn').textContent='♫';}catch(e){}}
-function toggleMusic(){if(!audioCtx){startMusic();return;}if(musicOn){oscillators.forEach(x=>x.g.gain.setTargetAtTime(0,audioCtx.currentTime,.1));musicOn=false;document.getElementById('musicBtn').textContent='♪';}else{oscillators.forEach(x=>x.g.gain.setTargetAtTime(.018,audioCtx.currentTime,.1));musicOn=true;document.getElementById('musicBtn').textContent='♫';}}
+let audioCtx=null,musicOn=false,musicTimer=null,noteIndex=0,currentGain=null;
+const melody=[261.63,329.63,392,523.25,392,329.63,293.66,349.23,440,523.25,440,349.23,261.63,329.63,392,440,392,329.63];
+async function startMusic(){
+ if(musicOn)return;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)throw new Error('Browser ini tidak mendukung pemutaran musik.');
+ audioCtx=audioCtx||new AudioContextClass();
+ await audioCtx.resume();
+ musicOn=true;
+ document.getElementById('musicBtn').textContent='♫';
+ playNextNote();
+}
+function playNextNote(){
+ if(!musicOn||!audioCtx||audioCtx.state!=='running')return;
+ const now=audioCtx.currentTime;
+ const oscillator=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ oscillator.type='sine';
+ oscillator.frequency.value=melody[noteIndex];
+ gain.gain.setValueAtTime(0.0001,now);
+ gain.gain.exponentialRampToValueAtTime(.07,now+.04);
+ gain.gain.setValueAtTime(.07,now+.24);
+ gain.gain.exponentialRampToValueAtTime(0.0001,now+.38);
+ oscillator.connect(gain);
+ gain.connect(audioCtx.destination);
+ oscillator.start(now);
+ oscillator.stop(now+.4);
+ currentGain=gain;
+ noteIndex=(noteIndex+1)%melody.length;
+ musicTimer=setTimeout(playNextNote,420);
+}
+function stopMusic(){
+ musicOn=false;
+ clearTimeout(musicTimer);
+ if(currentGain&&audioCtx&&audioCtx.state==='running')currentGain.gain.setTargetAtTime(0,audioCtx.currentTime,.03);
+ document.getElementById('musicBtn').textContent='♪';
+}
+function toggleMusic(){
+ if(musicOn){stopMusic();return;}
+ startMusic().catch(error=>console.error('Musik gagal diputar:',error));
+}
 document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();let n=document.getElementById('guestName').value,a=document.getElementById('attendance').value,c=document.getElementById('guestCount').value,m=document.getElementById('message').value;let t=`Assalamu'alaikum, saya ${n}. Konfirmasi: ${a}. Jumlah tamu: ${c}. Ucapan: ${m}`;window.open('https://wa.me/6281803318800?text='+encodeURIComponent(t),'_blank');});
 </script>
 </body></html>
